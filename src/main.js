@@ -100,7 +100,7 @@ function animate(){
    const dir=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));const right=new THREE.Vector3(dir.z,0,-dir.x);
    const move=dir.multiplyScalar(forward).add(right.multiplyScalar(side));if(move.lengthSq()>0){move.normalize();const speed=keys.ShiftLeft||keys.ShiftRight?10:5.4;player.position.addScaledVector(move,speed*dt);player.rotation.y=Math.atan2(move.x,move.z);legs[0].rotation.x=Math.sin(t*10)*.55;legs[1].rotation.x=-Math.sin(t*10)*.55;}else{legs.forEach(l=>l.rotation.x=0);}
    if(keys.Space&&player.position.y<.03)velocity.y=6;
-   velocity.y-=18*dt;player.position.y=Math.max(0,player.position.y+velocity.y*dt);if(player.position.y===0)velocity.y=0;
+   if(!insideBasement){velocity.y-=18*dt;player.position.y=Math.max(0,player.position.y+velocity.y*dt);if(player.position.y===0)velocity.y=0;}else{player.position.y=-15;velocity.y=0;}
  }else if(activeCar){
    const throttle=(keys.KeyW?1:0)-(keys.KeyS?1:0),steer=(keys.KeyA?1:0)-(keys.KeyD?1:0);
    activeCar.heading+=steer*dt*(Math.abs(throttle)+.15)*1.6;activeCar.object.rotation.y=activeCar.heading;
