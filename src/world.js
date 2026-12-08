@@ -1,20 +1,20 @@
-import * as THREE from 'three';
+import * as THREE from 'three';\nimport { makeSurface } from './materials.js';
 
 const neon = (color, intensity=2.2) => new THREE.MeshStandardMaterial({color:0x101a2b, emissive:color, emissiveIntensity:intensity, metalness:.55, roughness:.3});
 const box = (w,h,d,mat,x,y,z,parent) => { const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m; };
 
 export function createWorld(scene) {
-  const groundMat=new THREE.MeshStandardMaterial({color:0x111827,roughness:.92});
+  const groundMat=makeSurface('concrete',0x596779,16);
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(520,520),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
-  const roadMat=new THREE.MeshStandardMaterial({color:0x080d18,roughness:.82});
-  const sidewalkMat=new THREE.MeshStandardMaterial({color:0x30394a,roughness:.9});
+  const roadMat=makeSurface('asphalt',0x303c50,8);
+  const sidewalkMat=makeSurface('concrete',0x687486,2);
   const lineMat=new THREE.MeshStandardMaterial({color:0x7d8b9b,emissive:0x293848,emissiveIntensity:.3});
   for(let i=-5;i<=5;i++){
     const z=i*34;box(520,.12,12,roadMat,0,-.035,z,scene);box(520,.18,2,sidewalkMat,0,.03,z-7.3,scene);box(520,.18,2,sidewalkMat,0,.03,z+7.3,scene);
     for(let x=-250;x<250;x+=14)box(5,.025,.18,lineMat,x,.04,z,scene);
     const x=i*34;box(12,.12,520,roadMat,x,-.03,0,scene);box(2,.18,520,sidewalkMat,x-7.3,.03,0,scene);box(2,.18,520,sidewalkMat,x+7.3,.03,0,scene);
   }
-  const buildingMats=[0x18263d,0x20243c,0x152d3c,0x25233d,0x1b2b40].map(c=>new THREE.MeshStandardMaterial({color:c,metalness:.45,roughness:.5}));
+  const buildingMats=[0x18263d,0x20243c,0x152d3c,0x25233d,0x1b2b40].map((c,i)=>makeSurface(i%2?'metal':'concrete',c,1));
   const winMat=new THREE.MeshStandardMaterial({color:0xffe6a1,emissive:0xffb74a,emissiveIntensity:1.5});
   const blueWin=new THREE.MeshStandardMaterial({color:0x6aeaff,emissive:0x168dff,emissiveIntensity:1.2});
   for(let gx=-5;gx<5;gx++)for(let gz=-5;gz<5;gz++){
