@@ -12,7 +12,7 @@ export function createWorld(scene) {
   const lineMat=new THREE.MeshStandardMaterial({color:0x7d8b9b,emissive:0x293848,emissiveIntensity:.3});
   for(let i=-5;i<=5;i++){
     const z=i*34;box(520,.12,12,roadMat,0,-.035,z,scene);box(520,.18,2,sidewalkMat,0,.03,z-7.3,scene);box(520,.18,2,sidewalkMat,0,.03,z+7.3,scene);
-    for(let x=-250;x<250;x+=14)box(5,.025,.18,lineMat,x,.04,z,scene);
+    for(let x=-250;x<250;x+=28)box(5,.025,.18,lineMat,x,.04,z,scene);
     const x=i*34;box(12,.12,520,roadMat,x,-.03,0,scene);box(2,.18,520,sidewalkMat,x-7.3,.03,0,scene);box(2,.18,520,sidewalkMat,x+7.3,.03,0,scene);
   }
   const buildingMats=[0x18263d,0x20243c,0x152d3c,0x25233d,0x1b2b40].map((c,i)=>makeSurface(i%2?'metal':'concrete',c,1));
@@ -27,7 +27,7 @@ export function createWorld(scene) {
         const b=box(w,h,d,buildingMats[Math.floor(Math.random()*buildingMats.length)],x,h/2,z,scene);
         b.geometry.computeVertexNormals();
         const trim=new THREE.Mesh(new THREE.BoxGeometry(w+.18,.22,d+.18),neon(Math.random()>.5?0x00dfff:0xc34dff,1.3));trim.position.set(x,h*.58,z);scene.add(trim);
-        for(let yy=3;yy<h-2;yy+=3.8)for(let xx=-w/2+1;xx<w/2-0.4;xx+=1.8){
+        for(let yy=4;yy<h-2;yy+=6.2)for(let xx=-w/2+1;xx<w/2-0.4;xx+=3.2){
           const wm=new THREE.Mesh(new THREE.PlaneGeometry(.85,1.35),Math.random()>.5?winMat:blueWin);
           wm.position.set(x+xx,yy,z+d/2+.015);scene.add(wm);
           const wm2=wm.clone();wm2.position.z=z-d/2-.015;wm2.rotation.y=Math.PI;scene.add(wm2);
@@ -54,7 +54,7 @@ export function createWorld(scene) {
   hatch.userData.kind='basement';
   const stairLight=new THREE.PointLight(0x7c3dff,8,24);stairLight.position.set(-25,-1,-20);scene.add(stairLight);
   const streetLights=[];
-  for(let x=-220;x<=220;x+=34)for(let z=-220;z<=220;z+=34){
+  for(let x=-220;x<=220;x+=68)for(let z=-220;z<=220;z+=68){
     const pole=box(.16,5,.16,new THREE.MeshStandardMaterial({color:0x263448,metalness:.8}),x+9,2.5,z+9,scene);
     const lamp=new THREE.PointLight(0x4abfff,1.5,17);lamp.position.set(x+9,5,z+9);scene.add(lamp);streetLights.push(lamp);
   }
