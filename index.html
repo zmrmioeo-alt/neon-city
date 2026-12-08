@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070a18" />
+  <meta name="description" content="NEON CITY — یک شهر سه‌بعدی برای گشت‌وگذار، رانندگی و مأموریت." />
+  <title>NEON CITY | Open World</title>
+</head>
+<body>
+  <div id="app">
+    <div id="loading"><div class="loader-ring"></div><strong>NEON CITY</strong><span>در حال ساخت شهر...</span></div>
+    <div id="hud" class="hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">N</span><div><b>NEON CITY</b><small>OPEN WORLD / 01</small></div></div>
+        <div class="stats"><span>LV <b id="level">1</b></span><span>XP <b id="xp">0</b></span><span class="cash">◈ <b id="money">250</b></span></div>
+      </header>
+      <section class="mission-card"><small>مأموریت فعال</small><b id="mission-title">اولین قدم</b><span id="mission-desc">به میدان نئون برو و شهر را کشف کن.</span><div class="progress"><i id="mission-progress"></i></div></section>
+      <div class="location"><span class="pulse"></span><span id="district">مرکز نئون</span></div>
+      <div class="crosshair"></div>
+      <div class="bottom-left"><div class="mini-map"><canvas id="map" width="160" height="160"></canvas><span>N</span></div><div class="hint" id="hint">WASD حرکت · Shift دویدن · E تعامل / ورود به خودرو</div></div>
+      <div class="bottom-right"><div class="health"><span>ENERGY</span><div><i id="energy-fill"></i></div></div><div class="vehicle-label hidden" id="vehicle-label">DRIVING MODE</div></div>
+      <nav class="quick-menu"><button data-panel="map-panel">نقشه</button><button data-panel="wardrobe">فروشگاه کفش</button><button data-panel="missions">مأموریت‌ها</button><button data-panel="help">راهنما</button></nav>
+      <div id="toast" class="toast"></div>
+      <div id="panel" class="panel hidden"><button class="close" id="close-panel">×</button><div id="panel-content"></div></div>
+      <div class="mobile-controls"><button id="forward">▲</button><div><button id="left">◀</button><button id="back">▼</button><button id="right">▶</button></div><button id="action">E</button></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
