@@ -10,9 +10,9 @@ const app=document.querySelector('#app');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x080d20);scene.fog=new THREE.FogExp2(0x080d20,.0037);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,700);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.domElement.className='webgl';renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;app.prepend(renderer.domElement);
-const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.75,.65,.22));
+renderer.domElement.className='webgl';renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));
+renderer.shadowMap.enabled=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;app.prepend(renderer.domElement);
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.32,.25,.38));
 scene.add(new THREE.HemisphereLight(0x8dbdff,0x15101f,1.6));
 const moon=new THREE.DirectionalLight(0xb9d8ff,2.1);moon.position.set(-80,120,45);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);moon.shadow.camera.left=-120;moon.shadow.camera.right=120;moon.shadow.camera.top=120;moon.shadow.camera.bottom=-120;scene.add(moon);
 const world=createWorld(scene);
@@ -92,7 +92,7 @@ function drawMap(){ctx.clearRect(0,0,160,160);ctx.fillStyle='#091326';ctx.fillRe
 const cameraOffset=new THREE.Vector3();
 function animate(){
  requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035);const t=clock.elapsedTime;
- for(const m of actors.mixers)m.update(dt);
+ if((Math.floor(t*60)&1)===0)for(const m of actors.mixers)m.update(dt*2);
  // NPCs wander around their own small neighborhood and steer away from the player.
  for(const npc of actors.npcs){const o=npc.object;const delta=npc.target.clone().sub(o.position);if(delta.length()<2){npc.target.set(npc.origin.x+(Math.random()-.5)*16,0,npc.origin.z+(Math.random()-.5)*16);}else{o.position.addScaledVector(delta.normalize(),npc.speed*dt);o.rotation.y=Math.atan2(delta.x,delta.z);}if(o.position.distanceTo(player.position)<2.4){const away=o.position.clone().sub(player.position).setY(0).normalize();o.position.addScaledVector(away,dt*2.8);}}
  if(!isDriving){
