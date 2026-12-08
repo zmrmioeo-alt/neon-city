@@ -1,4 +1,5 @@
-import * as THREE from 'three';\nimport { makeSurface } from './materials.js';
+import * as THREE from 'three';
+import { makeSurface } from './materials.js';
 
 const neon = (color, intensity=2.2) => new THREE.MeshStandardMaterial({color:0x101a2b, emissive:color, emissiveIntensity:intensity, metalness:.55, roughness:.3});
 const box = (w,h,d,mat,x,y,z,parent) => { const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m; };
